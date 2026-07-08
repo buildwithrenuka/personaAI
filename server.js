@@ -3,8 +3,13 @@ import cors from 'cors';
 import OpenAI from 'openai';
 import pkg from 'pg';
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const { Pool } = pkg;
 const app = express();
@@ -16,8 +21,8 @@ const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const personas = {
-  hitesh: JSON.parse(fs.readFileSync('data/hitesh_persona.json')),
-  piyush: JSON.parse(fs.readFileSync('data/piyush_persona.json'))
+  hitesh: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/hitesh_persona.json'))),
+  piyush: JSON.parse(fs.readFileSync(path.join(__dirname, 'data/piyush_persona.json')))
 };
 
 async function getRelevantChunks(person, query, limit = 5) {
@@ -74,4 +79,5 @@ GUARDRAILS:
   res.json({ reply: completion.choices[0].message.content });
 });
 
-app.listen(3001, () => console.log('Server running on port 3001'));
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
