@@ -19,7 +19,7 @@ Thumbs.db
 .idea/
 
 # Data (transcripts/personas — regenerate locally, don't push to GitHub)
-data/
+# data/
 
 # Build/misc
 dist/
